@@ -103,6 +103,8 @@
             '<div class="co__grand"><dt>الإجمالي</dt><dd>' + esc(formatPrice(o.total || 0)) + "</dd></div>" +
             "<div><dt>الدفع</dt><dd>" + ({ vodafone: "محفظة إلكترونية", instapay: "إنستا باي" }[o.payment] || "كاش عند الاستلام") + "</dd></div>" +
           "</dl>" +
+          '<a class="join" data-group href="#" target="_blank" rel="noopener" style="margin:14px 0 10px;"><span class="join__icon">💬</span>' +
+            '<span class="join__text"><b>انضم لجروب طيبات الدار</b><small>عروض وأسعار جديدة أول بأول</small></span><span class="join__btn">انضم</span></a>' +
           '<a class="btn btn--wa btn--block" data-wa data-wa-text="' +
             esc("السلام عليكم، بخصوص الطلب رقم " + orderNumber(id)) + '" href="#" target="_blank" rel="noopener">استفسار على واتساب</a>' +
         "</div>" +

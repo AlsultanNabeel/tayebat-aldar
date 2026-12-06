@@ -29,6 +29,7 @@ window.SITE = {
 
   // Contact (fallbacks — real values come from the admin panel)
   whatsapp: "201096945066",
+  group: "https://chat.whatsapp.com/LZlMZZ9vn4F37nZmiqexP9",   // WhatsApp group invite (Settings → التواصل)
   vodafone: "01096945066",
   currency: "EGP",
 

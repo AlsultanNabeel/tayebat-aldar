@@ -168,7 +168,8 @@ function foot(prefix) {
         <li><a href="${prefix}#delivery">التوصيل والدفع</a></li>
         <li><a href="${prefix}order.html">تتبّع طلبك</a></li>
       </ul></div>
-      <div><h4>تواصل</h4><ul><li><a data-wa href="https://wa.me/${STORE.whatsapp}" target="_blank" rel="noopener">واتساب</a></li></ul></div>
+      <div><h4>تواصل</h4><ul><li><a data-wa href="https://wa.me/${STORE.whatsapp}" target="_blank" rel="noopener">واتساب</a></li>
+        <li><a data-group href="${esc(SITE.group || "#")}" target="_blank" rel="noopener">💬 جروب الواتساب</a></li></ul></div>
     </div>
     <div class="foot__bottom"><span>© <span data-year></span> <span data-store-name>${esc(STORE.storeName)}</span></span><span>6 أكتوبر، مصر</span></div>
   </div>

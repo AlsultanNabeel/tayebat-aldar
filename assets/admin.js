@@ -439,7 +439,7 @@
   // input id → settings field
   var FIELDS = {
     sName: "storeName", sLatin: "storeLatin", sKicker: "heroKicker", sHeroTitle: "heroTitle", sTagline: "heroTagline",
-    sWhatsapp: "whatsapp", sInstagram: "instagram", sFacebook: "facebook", sTiktok: "tiktok",
+    sWhatsapp: "whatsapp", sGroup: "groupLink", sInstagram: "instagram", sFacebook: "facebook", sTiktok: "tiktok",
     sVodafone: "vodafone", sInstapay: "instapay", sPayNote: "payNote",
     sShipRates: "shippingRates", sDelivery: "deliveryText",
     sOffersTitle: "offersTitle", sOffersText: "offersText", sCatTitle: "catalogTitle", sCatText: "catalogText",

@@ -106,8 +106,30 @@
   }
   window.cartMedia = media;
 
+  /* Bottom bar while the cart has items: big, clear "complete order" button
+     (people often don't know where to go after adding — especially older customers) */
+  var bar = null;
+  function paintBar(n) {
+    var onCheckout = /checkout\.html/.test(location.pathname);
+    if (!bar && n && !onCheckout) {
+      bar = document.createElement("div");
+      bar.className = "cartbar";
+      document.body.appendChild(bar);
+      bar.addEventListener("click", function (e) { if (e.target.closest("[data-bar-cart]")) { e.preventDefault(); open(); } });
+    }
+    if (!bar) return;
+    var show = n > 0 && !onCheckout;
+    bar.hidden = !show;
+    document.body.classList.toggle("has-cartbar", show);
+    if (!show) return;
+    bar.innerHTML =
+      '<button type="button" class="cartbar__info" data-bar-cart>🛒 <b>' + n + (n === 1 ? " صنف" : " أصناف") + "</b> · " + esc(formatPrice(cartSubtotal())) + "</button>" +
+      '<a class="cartbar__go" href="' + rootPrefix() + 'checkout.html">إتمام الطلب ←</a>';
+  }
+
   function paint() {
     var n = cartCount();
+    paintBar(n);
     document.querySelectorAll("[data-cart-count]").forEach(function (b) {
       b.textContent = n ? String(n) : "";
       b.hidden = !n;

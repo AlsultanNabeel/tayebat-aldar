@@ -58,6 +58,16 @@
   }
   window.bindWhatsApp = bindWhatsApp;
 
+  // WhatsApp group invite links; a whole invite box hides when there's no link
+  function bindGroup(link) {
+    var url = link || S.group || "";
+    document.querySelectorAll("[data-group]").forEach(function (a) {
+      a.href = url || "#";
+      var holder = a.closest("li") || (a.classList.contains("join") ? a : a.closest(".join")) || a;
+      holder.hidden = !url;
+    });
+  }
+
   function bindYear() {
     document.querySelectorAll("[data-year]").forEach(function (el) {
       el.textContent = new Date().getFullYear();
@@ -223,6 +233,7 @@
       n.hidden = !n.textContent.trim();
     });
 
+    bindGroup(s.groupLink);
     renderStrip(s);
     renderFaq(s);
     renderAreas(s);
@@ -270,6 +281,7 @@
 
   function boot() {
     bindWhatsApp();
+    bindGroup();
     bindYear();
     bindNav();
     bindCopy();
